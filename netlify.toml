@@ -1,0 +1,15 @@
+[build]
+    # package.json#scripts.build already runs `prisma migrate deploy && next build`.
+    command = "npm run build"
+    publish = ".next"
+
+[build.environment]
+    # Skip Husky / similar in Netlify build env if ever added.
+    NODE_VERSION = "20"
+
+# Next.js plugin (auto-installed on detection, declaring here for clarity).
+[[plugins]]
+    package = "@netlify/plugin-nextjs"
+
+# Scheduled functions live under netlify/functions/. The cron schedule is
+# declared per-function via `export const config = { schedule: "..." }`.

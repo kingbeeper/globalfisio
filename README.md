@@ -117,16 +117,20 @@ en Prisma Studio o cambia la lógica de `prisma/seed.ts` si quieres rotación).
 
 ## Despliegue
 
-Recomendado: **Vercel** (Next.js) + **Neon** (Postgres) + **Resend** (email).
+Stack en producción: **Netlify** (web + scheduled functions) + **Neon** (Postgres) + **Resend** (email).
 
-Variables a configurar en Vercel:
-- `DATABASE_URL`
+Variables a configurar en Netlify (Site → Settings → Environment variables):
+- `DATABASE_URL` — Neon endpoint **pooled** con `pgbouncer=true&connect_timeout=15`
+- `DIRECT_URL` — Neon endpoint **directo** (sin `-pooler`), usado por `prisma migrate`
 - `AUTH_SECRET`
-- `AUTH_URL` (la URL pública del sitio)
+- `AUTH_URL` — la URL pública del sitio (`https://xxx.netlify.app` o tu dominio)
 - `RESEND_API_KEY`, `RESEND_FROM`, `ADMIN_NOTIFY_EMAIL`
+- `ANTHROPIC_API_KEY` (opcional — sin esto chat público y copiloto admin quedan deshabilitados)
+- `CRON_SECRET` — token compartido entre la scheduled function y `/api/cron/reminders`
 
-Tras el primer deploy, ejecuta una vez en local apuntando a la DB de producción:
+El build de Netlify ejecuta `prisma migrate deploy && next build` (definido en `package.json#scripts.build`). La función `netlify/functions/cron-reminders.mts` se ejecuta cada hora y golpea el endpoint `/api/cron/reminders` con el `CRON_SECRET`.
+
+Primera puesta en marcha (solo la primera vez, contra la DB de producción):
 ```bash
-npx prisma migrate deploy
-npm run db:seed
+DATABASE_URL=... DIRECT_URL=... npm run db:seed
 ```
