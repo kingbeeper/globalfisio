@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+    /* Brand palette: calm blues, mint greens, whites, soft grays
+       Kept for /admin and other internal surfaces — landing uses night + accent. */
+    --color-brand-50:  #e8f2f9;
+    --color-brand-100: #d1e6f3;
+    --color-brand-200: #a9d6e5;
+    --color-brand-400: #4a90c2;
+    --color-brand-500: #4a90c2;
+    --color-brand-600: #3c7ba8;
+    --color-brand-700: #2c6b96;
+
+    --color-mint-50:  #e2f3ea;
+    --color-mint-100: #d5ebdd;
+    --color-mint-400: #7fcaa8;
+    --color-mint-500: #7fcaa8;
+    --color-mint-600: #5ba98a;
+
+    /* Sport landing palette: deep navy + electric lime kicker */
+    --color-night-900: #0a1628;
+    --color-night-800: #0f1f3a;
+    --color-night-700: #1a2e52;
+    --color-night-500: #2c4773;
+
+    --color-accent-400: #d6ff66;
+    --color-accent-500: #c4f54a;
+    --color-accent-600: #a8d922;
+
+    --color-ink-900: #1f2d3d;
+    --color-ink-700: #2a3a4e;
+    --color-ink-500: #5a6b7d;
+    --color-ink-400: #8b97a5;
+
+    --color-cream: #f4f8fb;
+
+    /* Typography */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    /* Heavy display for sport-style headlines on the landing (loaded via next/font in app/layout.tsx) */
+    --font-headline: var(--font-space-grotesk), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Radii */
+    --radius-2xl: 1.25rem;
+    --radius-3xl: 1.75rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        /* Leave room for the sticky header when jumping to anchors */
+        scroll-padding-top: 88px;
+    }
+    body {
+        @apply font-sans text-ink-900 antialiased bg-white;
+        /* Ensure body has enough height for sticky to work in every layout */
+        min-height: 100vh;
+    }
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.01em;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-mint-500);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-[1180px] px-5;
+    }
+    .eyebrow {
+        @apply inline-block text-xs font-semibold uppercase tracking-[0.12em]
+               text-brand-600 bg-brand-50 px-3 py-1.5 rounded-full mb-4;
+    }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 font-semibold leading-none
+               px-6 py-3 rounded-full border-[1.5px] border-transparent
+               transition cursor-pointer select-none whitespace-nowrap;
+    }
+    .btn-primary {
+        @apply bg-night-900 text-white border-night-900
+               hover:bg-accent-500 hover:text-night-900 hover:border-accent-500
+               hover:-translate-y-0.5;
+    }
+    .btn-ghost {
+        @apply bg-transparent text-night-900 border-ink-900/15
+               hover:border-night-900 hover:bg-cream;
+    }
+    .btn-lg { @apply px-7 py-4 text-[1.05rem]; }
+    .btn-sm { @apply px-4 py-2 text-sm; }
+
+    /* Sport landing — high-contrast variants */
+    .eyebrow-sport {
+        @apply inline-flex items-center gap-2 text-xs font-bold uppercase
+               tracking-[0.18em] text-accent-600 mb-4;
+    }
+    .eyebrow-sport::before {
+        content: "";
+        @apply inline-block w-6 h-px bg-accent-500;
+    }
+    .btn-night {
+        @apply bg-night-900 text-white border-night-900 shadow-none
+               hover:bg-accent-500 hover:text-night-900 hover:border-accent-500
+               hover:-translate-y-0.5;
+    }
+    .btn-accent {
+        @apply bg-accent-500 text-night-900 border-accent-500
+               hover:bg-accent-400 hover:border-accent-400 hover:-translate-y-0.5;
+    }
+    .btn-outline-light {
+        @apply bg-transparent text-white border-white/30
+               hover:border-accent-500 hover:text-accent-500;
+    }
+    .headline {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 0.95;
+    }
+    .stat-num {
+        font-family: var(--font-headline);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+    }
+}
+
+@layer utilities {
+    /* Diagonal-stripe marquee used in the kinetic strip below the hero */
+    @keyframes marquee-x {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+        animation: marquee-x 30s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .animate-marquee { animation: none; }
+    }
+}
+
+@layer components {
+    .prose-fisio {
+        @apply text-ink-700 leading-relaxed;
+    }
+    .prose-fisio h1 {
+        @apply text-3xl md:text-4xl font-bold text-ink-900 mb-4;
+    }
+    .prose-fisio h2 {
+        @apply text-xl md:text-2xl font-bold text-ink-900 mt-10 mb-3;
+    }
+    .prose-fisio h3 {
+        @apply text-lg font-bold text-ink-900 mt-6 mb-2;
+    }
+    .prose-fisio p {
+        @apply mb-4 text-ink-500;
+    }
+    .prose-fisio ul {
+        @apply list-disc pl-6 mb-4 text-ink-500;
+    }
+    .prose-fisio li {
+        @apply mb-1;
+    }
+    .prose-fisio a {
+        @apply text-night-900 underline decoration-accent-500 decoration-2 underline-offset-4 hover:decoration-night-900;
+    }
+    .prose-fisio strong {
+        @apply text-ink-900 font-semibold;
+    }
+    .prose-fisio .meta {
+        @apply text-sm text-ink-400 mb-8;
+    }
+    .prose-fisio .notice {
+        @apply bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-2xl my-6 text-sm;
+    }
+}
+
+@layer utilities {
+    .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+                    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+}
